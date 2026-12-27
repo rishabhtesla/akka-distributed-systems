@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+case "${1:-}" in
+  01-akka-typed) MAIN=com.rishabh.akka.chapters.TypedActorExample ;;
+  02-protocols-state) MAIN=com.rishabh.akka.chapters.ProtocolExample ;;
+  03-supervision) MAIN=com.rishabh.akka.chapters.SupervisionExample ;;
+  04-streams-backpressure) MAIN=com.rishabh.akka.chapters.StreamsExample ;;
+  05-persistence) MAIN=com.rishabh.akka.chapters.PersistenceExample ;;
+  06-cluster-sharding) MAIN=com.rishabh.akka.chapters.ShardingExample ;;
+  07-failure-recovery) MAIN=com.rishabh.akka.chapters.FailureRecoveryExample ;;
+  08-observability) MAIN=com.rishabh.akka.chapters.ObservabilityExample ;;
+  09-testing) MAIN=com.rishabh.akka.chapters.TestingExample ;;
+  *) printf 'Usage: %s <chapter-directory>\n' "$0" >&2; exit 2 ;;
+esac
+if [[ "$(uname -s)" == "Darwin" ]] && command -v /usr/libexec/java_home >/dev/null 2>&1; then
+  export JAVA_HOME="$(/usr/libexec/java_home -v 17)"
+  export PATH="$JAVA_HOME/bin:$PATH"
+fi
+cd "$ROOT"
+exec sbt -batch "runMain $MAIN"

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+for chapter in "$ROOT"/chapters/*; do
+  name="$(basename "$chapter")"
+  printf '\n--- %s ---\n' "$name"
+  "$ROOT/scripts/run-chapter" "$name"
+done

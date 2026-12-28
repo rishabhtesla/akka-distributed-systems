@@ -9,3 +9,6 @@
 | Event-sourced wallet | [PersistentWallet](src/main/scala/com/rishabh/akka/persistence/PersistentWallet.scala) | Compiler checked; durable journal test planned |
 | Cluster sharding bootstrap | [WalletSharding](src/main/scala/com/rishabh/akka/cluster/WalletSharding.scala) | Multi-node test planned |
 | Beginner examples | [Chapter examples](chapters) | Compiler checked by sbt |
+| Child actor ownership | [CourseActors](src/main/scala/com/rishabh/akka/actors/CourseActors.scala) | [ActorCourseSpec](src/test/scala/com/rishabh/akka/actors/ActorCourseSpec.scala) |
+| Actor timer and stash | [TimerAndStashActors](src/main/scala/com/rishabh/akka/actors/TimerAndStashActors.scala) | [ActorCourseSpec](src/test/scala/com/rishabh/akka/actors/ActorCourseSpec.scala) |
+| Stop and watch | `CourseCounter.Stop` | `ActorCourseSpec` termination test |

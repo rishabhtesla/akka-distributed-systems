@@ -11,6 +11,10 @@ case "${1:-}" in
   07-failure-recovery) MAIN=com.rishabh.akka.chapters.FailureRecoveryExample ;;
   08-observability) MAIN=com.rishabh.akka.chapters.ObservabilityExample ;;
   09-testing) MAIN=com.rishabh.akka.chapters.TestingExample ;;
+  10-actor-fundamentals) MAIN=com.rishabh.akka.chapters.ActorFundamentalsExample ;;
+  11-testkit-and-lifecycle) MAIN=com.rishabh.akka.chapters.TestKitAndLifecycleExample ;;
+  12-runtime-patterns) MAIN=com.rishabh.akka.chapters.RuntimePatternsExample ;;
+  13-state-machines-backoff) MAIN=com.rishabh.akka.chapters.StateMachinesBackoffExample ;;
   *) printf 'Usage: %s <chapter-directory>\n' "$0" >&2; exit 2 ;;
 esac
 if [[ "$(uname -s)" == "Darwin" ]] && command -v /usr/libexec/java_home >/dev/null 2>&1; then
